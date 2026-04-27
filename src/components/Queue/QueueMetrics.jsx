@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 
 const MetricCard = ({ label, value }) => {
   const isPercent = label.toLowerCase().includes('probability')
-  
+
   let display = value
   if (typeof value === 'number') {
     if (isPercent) {
@@ -15,13 +15,18 @@ const MetricCard = ({ label, value }) => {
       display = value.toFixed(2)
     }
   }
-  
+
   return (
-    <div className="w-[280px] rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900/50 px-5 py-4 flex flex-col gap-2 hover:shadow-md transition-shadow">
-      <p className="text-xs text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">{label}</p>
-      <p className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50">
+    <div className="flex-1 min-w-[220px] bg-white dark:bg-gray-900/50 rounded-2xl px-5 py-4 border border-white/20 dark:border-gray-800/50 backdrop-blur-xl shadow-sm hover:shadow-md transition-all">
+      
+      <p className="text-xs text-gray-500 dark:text-gray-400 mb-1 uppercase tracking-wide">
+        {label}
+      </p>
+
+      <p className="text-2xl font-semibold text-gray-900 dark:text-white">
         {display}
       </p>
+
     </div>
   )
 }

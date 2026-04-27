@@ -1,41 +1,57 @@
-import { motion } from 'framer-motion'
+import { motion } from "framer-motion";
 
 export default function QueueTable({ data }) {
   return (
-    <div className="border border-zinc-200 dark:border-zinc-800 rounded-md h-[60dvh] overflow-auto mt-4">
-      <table className="w-full text-sm">
-        <thead className="sticky top-0 bg-zinc-100 dark:bg-zinc-800">
-          <tr className="border-b border-zinc-200 dark:border-zinc-700">
-            <th className="text-left px-4 py-3 font-medium text-zinc-700 dark:text-zinc-300">
-              Event
-            </th>
-            <th className="text-left px-4 py-3 font-medium text-zinc-700 dark:text-zinc-300">
-              Customer ID
-            </th>
-            <th className="text-left px-4 py-3 font-medium text-zinc-700 dark:text-zinc-300">
-              Time
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((item, index) => (
-            <tr 
-              key={index}
-              className="border-b border-zinc-100 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
-            >
-              <td className="px-4 py-2 text-zinc-600 dark:text-zinc-400">
-                {item.type}
-              </td>
-              <td className="px-4 py-2 text-zinc-600 dark:text-zinc-400">
-                {item.customerID}
-              </td>
-              <td className="px-4 py-2 text-zinc-600 dark:text-zinc-400">
-                {item.time}
-              </td>
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      className="rounded-2xl overflow-hidden backdrop-blur-xl bg-white/50 dark:bg-gray-900/40 border border-white/20 dark:border-gray-800/50 shadow-sm"
+    >
+      {/* TABLE WRAPPER */}
+      <div className="overflow-auto max-h-[60vh]">
+
+        <table className="w-full text-sm">
+
+          {/* HEADER */}
+          <thead className="sticky top-0 z-10 backdrop-blur-xl bg-white/70 dark:bg-gray-900/70 border-b border-white/20 dark:border-gray-800/50">
+            <tr>
+              <th className="text-left px-5 py-3 font-medium text-gray-700 dark:text-gray-300">
+                Event
+              </th>
+              <th className="text-left px-5 py-3 font-medium text-gray-700 dark:text-gray-300">
+                Customer ID
+              </th>
+              <th className="text-left px-5 py-3 font-medium text-gray-700 dark:text-gray-300">
+                Time
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
+          </thead>
+
+          {/* BODY */}
+          <tbody>
+            {data?.map((item, index) => (
+              <tr
+                key={index}
+                className="border-b border-white/10 dark:border-gray-800/40 hover:bg-blue-50/40 dark:hover:bg-blue-900/10 transition"
+              >
+                <td className="px-5 py-3 text-gray-600 dark:text-gray-300">
+                  {item.type}
+                </td>
+
+                <td className="px-5 py-3 text-gray-600 dark:text-gray-300">
+                  {item.customerID}
+                </td>
+
+                <td className="px-5 py-3 text-gray-600 dark:text-gray-300">
+                  {item.time}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+
+        </table>
+      </div>
+    </motion.div>
+  );
 }
